@@ -1,0 +1,25 @@
+# Unreal build output and machine-specific state
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/StagedBuilds/
+/Plugins/**/Binaries/
+/Plugins/**/Intermediate/
+.vs/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.xcodeproj/
+*.xcworkspace/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private downloads and their imported assets. CC0 source lives in ContentSource/CC0/.
+/ContentSource/Restricted/
+/Content/Cairn/Restricted/

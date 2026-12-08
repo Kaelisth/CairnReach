@@ -1,0 +1,113 @@
+{
+  "width": 8129,
+  "height": 2033,
+  "bpp": 16,
+  "encoding": "uint16 little-endian, headerless, C row-major, no Y flip",
+  "source": {
+    "mode": "structured_sculpture",
+    "seed": 5501,
+    "vertical_datum": "design sea level",
+    "generator_revision": 1
+  },
+  "local_grid_m": {
+    "first_vertex_xy": [
+      0,
+      -1000
+    ],
+    "last_vertex_xy": [
+      8000,
+      1000
+    ],
+    "pixel_spacing_xy": [
+      0.984251968503937,
+      0.984251968503937
+    ],
+    "columns": "+X (local east)",
+    "rows": "+Y (local south)"
+  },
+  "elevation_m": {
+    "minimum": -28.1,
+    "maximum": 644.94,
+    "metres_per_code": 0.02,
+    "height_at_code_32768": 0.0,
+    "quantization_max_error_m": 0.01,
+    "decoded_value": "(uint16 - 32768) * metres_per_code + height_at_code_32768"
+  },
+  "ue_import": {
+    "section_size_quads": 127,
+    "subsections_per_axis": 2,
+    "components_xy": [
+      32,
+      8
+    ],
+    "scale_xyz": [
+      98.4251968503937,
+      98.4251968503937,
+      256
+    ],
+    "new_landscape_location_center_cm": [
+      400000,
+      0,
+      0.0
+    ],
+    "actor_origin_cm": [
+      0,
+      -100000,
+      0.0
+    ],
+    "first_vertex_world_cm": [
+      0,
+      -100000,
+      62868.0
+    ],
+    "edit_layers": true,
+    "flip_y": false
+  },
+  "design_reaches_m": [
+    {
+      "name": "Cirque conifer basin",
+      "start_x": 0,
+      "end_x": 1600
+    },
+    {
+      "name": "Braided meltwater valley",
+      "start_x": 1600,
+      "end_x": 3200
+    },
+    {
+      "name": "Shaded basalt gorge",
+      "start_x": 3200,
+      "end_x": 4800
+    },
+    {
+      "name": "Windswept heath meadow",
+      "start_x": 4800,
+      "end_x": 6400
+    },
+    {
+      "name": "Coastal cliffs",
+      "start_x": 6400,
+      "end_x": 8000
+    }
+  ],
+  "benchmark_m": {
+    "x": [
+      3500,
+      4500
+    ],
+    "y": [
+      -500,
+      500
+    ]
+  },
+  "outputs": {
+    "cairn_reach.r16": {
+      "bytes": 33052514,
+      "sha256": "0d4b25204d5408b6be0b1c0de67d727ee36df386e68ac692fa895cd759847786"
+    },
+    "cairn_reach_preview.png": {
+      "bytes": 3135930,
+      "sha256": "5c5a6a23f14c19dcbfb666d663813dcd07f0aa776d73555621053ddaf14d5f35"
+    }
+  }
+}
