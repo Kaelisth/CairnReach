@@ -11,7 +11,7 @@ public:
         // The editor and cook resolve source includes. Packaged targets read cooked shader libraries.
         if (!FPlatformProperties::RequiresCookedData())
         {
-            const FString VirtualDirectory = TEXT("/Shaders");
+            const FString VirtualDirectory = TEXT("/CairnReach");
             if (!AllShaderSourceDirectoryMappings().Contains(VirtualDirectory))
             {
                 const FString ShaderDirectory = FPaths::ConvertRelativePathToFull(

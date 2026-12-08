@@ -28,7 +28,7 @@
 
 ## Runtime、渲染与材料
 
-- 主模块为 Runtime，`LoadingPhase=PostConfigInit`。在 `StartupModule()` 注册项目 `Shaders/` 到虚拟根 `/Shaders`。Build.cs 根据头文件的可见性选依赖。`UnrealEd`、`MaterialEditor` 等必须置于 `if (Target.bBuildEditor)` 内。运行时持有的 Enhanced Input `UInputMappingContext` 和 `UInputAction` 使用 `UPROPERTY()` 修饰的 `TObjectPtr<...>`。
+- 主模块为 Runtime，`LoadingPhase=PostConfigInit`。在 `StartupModule()` 注册项目 `Shaders/` 到虚拟根 `/CairnReach`。Build.cs 根据头文件的可见性选依赖。`UnrealEd`、`MaterialEditor` 等必须置于 `if (Target.bBuildEditor)` 内。运行时持有的 Enhanced Input `UInputMappingContext` 和 `UInputAction` 使用 `UPROPERTY()` 修饰的 `TObjectPtr<...>`。
 - D3D12/SM6 为主要路径，保留 D3D11/SM5 回退。SM5 需单独检查可启动性。Nanite 用于静态岩体、树干与崖壁，英雄岩石的 displacement 按资产单独评估。项目保留传统 Landscape + Edit Layers + RVT。崖壁挑檐由独立 Nanite 网格实现。
 - 保持 Lumen 硬件光追优先及距离场软件后备、VSM、VT/RVT、TSR、Sky Atmosphere、Volumetric Clouds/Fog。流送池默认 8192 MiB，`r.Streaming.LimitPoolSizeToVRAM=1`。禁用静态光照与 MegaLights。配置开关与关卡中灯光、天空、云雾及 RVT Actor 的实际存在需分别核查。
 - 三角晶格／六边形随机贴图对连续的 `UV * Tiling` **先**求 `DDX` / `DDY`，再偏移各胞元取样坐标。主材质的 TextureSample 选择 `MipValueMode = Derivative`，连接上述显式梯度。HLSL 用等价的梯度采样。有旋转或镜像时，对两条梯度施加相同的线性变换。三平面各轴单独计算未偏移投影的梯度。验证贴地斜视与缓慢横移时的 1 像素 mip 闪缝。

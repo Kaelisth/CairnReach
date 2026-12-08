@@ -85,7 +85,7 @@ python3 Tools/prepare_height.py --geotiff Copernicus_DSM_COG_10_N65_00_W017_00_D
 
 ## 代码边界和下一阶段接口
 
-`CairnReach` Runtime 模块由 `PostConfigInit` 装入。`StartupModule()` 注册物理 `Shaders/` 到虚拟 `/Shaders`。Game 与 Editor 各有独立 Target。Cook 使用已编译的着色器库。编辑器模块依赖必须限定在 `Target.bBuildEditor`，引擎生成内容和外部 Actor 包由编辑器保存。[5.5 RenderCore 映射 API][shader]
+`CairnReach` Runtime 模块由 `PostConfigInit` 装入。`StartupModule()` 注册物理 `Shaders/` 到虚拟 `/CairnReach`。Game 与 Editor 各有独立 Target。Cook 使用已编译的着色器库。编辑器模块依赖必须限定在 `Target.bBuildEditor`，引擎生成内容和外部 Actor 包由编辑器保存。[5.5 RenderCore 映射 API][shader]
 
 | 阶段 | 接口与验收场景 |
 | --- | --- |
