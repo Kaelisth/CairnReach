@@ -1,0 +1,32 @@
+#ifndef CAIRN_HEX_USH
+#define CAIRN_HEX_USH
+#include "/CairnReach/CairnCommon.ush"
+
+// Inputs are continuous repeat-space UVs. The graph calculates ddx/ddy of scaledUV
+// before this function; translation has identity Jacobian for all three taps.
+float2 CairnHexUV(float2 scaledUV, out float2 uv1, out float2 uv2, out float3 weights)
+{
+    float2 lattice = float2(scaledUV.x - scaledUV.y * 0.5773502692,
+                            scaledUV.y * 1.1547005384);
+    int2 cell = int2(floor(lattice));
+    float2 f = frac(lattice);
+    float sum = f.x + f.y;
+    int2 a = cell;
+    int2 b = cell + int2(1,0);
+    int2 c = cell + int2(0,1);
+    weights = float3(1.0 - sum, f.x, f.y);
+    if (sum > 1.0)
+    {
+        a += int2(1,1);
+        weights = float3(sum - 1.0, 1.0 - f.y, 1.0 - f.x);
+    }
+    // Compact basis has zero slope as a vertex contribution enters or leaves.
+    weights = saturate(weights);
+    weights *= weights * (3.0 - 2.0 * weights);
+    weights /= max(dot(weights, float3(1,1,1)), 1e-5);
+    uv1 = scaledUV + CairnOffset(b);
+    uv2 = scaledUV + CairnOffset(c);
+    return scaledUV + CairnOffset(a);
+}
+
+#endif

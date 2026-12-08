@@ -1,0 +1,29 @@
+#ifndef CAIRN_WIND_USH
+#define CAIRN_WIND_USH
+#include "/CairnReach/CairnCommon.ush"
+
+// World-space displacement in centimetres; speed in m/s. Vertex red is stem
+// flexibility (0 at roots, 1 at shoot tips); the caller also pins the object foot.
+float3 CairnWind(float3 worldCm, float timeSec, float speed, float gust, float flexibility,
+                 float2 direction, float maxBendCm)
+{
+    float w = saturate(flexibility);
+    float2 dir = direction * rsqrt(max(dot(direction,direction),1e-6));
+    float2 crossDir = float2(-dir.y, dir.x);
+    float2 p = worldCm.xy*0.01;
+    // A changing weather speed crossfades two advected bands. Multiplying the
+    // absolute game clock by wind speed would jump phase when a preset changes.
+    float energetic = smoothstep(3.0, 20.0, speed);
+    float slow = timeSec*0.93;
+    float fast = timeSec*2.81;
+    float eddy = CairnNoise(p*0.12 - dir*slow*0.17);
+    float along = dot(p,dir);
+    float pulse = 0.5 + 0.5*lerp(sin(along*0.21 - slow + 2.4*eddy),
+                                 sin(along*0.33 - fast + eddy), energetic);
+    float side = dot(p,crossDir)*0.39;
+    float lateral = lerp(sin(side - slow*1.37 + eddy), sin(side - fast*1.13 + eddy), energetic);
+    float bend = max(0.0,maxBendCm)*w*w*saturate(speed/16.0);
+    float2 planar = bend*(dir*(0.31 + 0.36*eddy + 0.33*saturate(gust)*pulse) + 0.12*crossDir*lateral);
+    return float3(planar, -0.14*length(planar)*w);
+}
+#endif

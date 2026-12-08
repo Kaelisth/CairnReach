@@ -71,7 +71,7 @@ python3 Tools/prepare_height.py --geotiff ContentSource/Restricted/DEM/Copernicu
 
 ## 现场音频
 
-Freesound 许可逐条核验。下载 Original 后以原采样率存档，制作版统一到 48 kHz。脚步按单次落脚切段。近场水流检查单声道折叠相位。立体声风床保留空间宽度。以下为源录音与 UE 导入名称，交互播放和 MetaSounds 接线留待音频阶段。
+Freesound 许可逐条核验。下载 Original 后以原采样率存档，制作版统一到 48 kHz。脚步按单次落脚切段。近场水流检查单声道折叠相位。立体声风床保留空间宽度。以下是音景和扩展录音的来源与拟用名称。当前可播放的八组脚步音及其实际导入路径见本页末尾。
 
 | 用途与来源录音 | 源目录 → UE 目标 | 许可及来源 |
 |---|---|---|
@@ -82,3 +82,18 @@ Freesound 许可逐条核验。下载 Original 后以原采样率存档，制作
 | BBC Sound Effects 海岸馆藏，作为波组间隔与岸壁混响的试听参考。确定具体编号并通过 Pro Sound Effects 获取商业授权后方可纳入成品 | 取得商业授权后的原件目录 `ContentSource/Restricted/BBC/Coast/` → `/Game/Cairn/Restricted/BBC/Coast` | 免费 RemArc 许可限个人、教育或研究等许可用途，商业授权另行办理。[馆藏筛选](https://sound-effects.bbcrewind.co.uk/search?q=sea) · [许可](https://sound-effects.bbcrewind.co.uk/licensing) |
 
 随包的 CC0 苔藓岩面 PNG 是可离线导入的源资产。其余清单在制作端按需落实授权和导入。受限条目的账户凭据、下载包、授权凭证、导入生成的 `.uasset` 留在对应受限目录或工作室授权存储中。仅将权利明确、允许分发的文件纳入 Git LFS。搭建八表面音库时按实际录音核验碎石、湿泥、草、浅水、木、雪、岩、针叶的接触声与鞋底类型，保留录音 ID、切段区间及采录环境。
+
+## 随库的八种脚步声
+
+`ContentSource/CC0/Footsteps/<surface>/SW_<surface>_01.wav` 与 `_02.wav` 为两次不同落脚或拟音。引导脚本逐项导入到 `/Game/Cairn/Audio/Footsteps/<surface>/`，并建立 `/Game/Cairn/Physics/PM_<surface>`。以下 16 条随库音频均来自 CC0 来源。制作版统一为 48 kHz、单声道、16 位 PCM，裁去静默并做短淡入淡出及峰值调整。
+
+| 表面 | 录音、片段与来源 |
+| --- | --- |
+| Gravel | Ali_6868 的 gravel footsteps，经 congusbongus 合集切分。使用压缩包内单独授权为 CC0 的 `gravel/0.ogg` 与 `1.ogg`。[原录音包](https://freesound.org/people/Ali_6868/packs/21608/) · [切分版本](https://opengameart.org/content/footsteps-on-different-surfaces) |
+| WetMud | rubberduck 实录的泥地挤压声，取 `mud_01.ogg`、`mud_02.ogg` 作湿泥落脚拟音。[25 CC0 mud SFX](https://opengameart.org/content/25-cc0-mud-sfx) |
+| Grass | Ali_6868 录制的干草地左右脚，取 Freesound 高质量预听版。[左脚 384860](https://freesound.org/people/Ali_6868/sounds/384860/) · [右脚 384869](https://freesound.org/people/Ali_6868/sounds/384869/) |
+| ShallowWater | Peludo 的水桶拟音。`splash1.wav` 的 0.49–1.18 秒与 `splash2.wav` 的 0.63–1.34 秒用作鞋底入水瞬态。[原件与制作说明](https://opengameart.org/content/water-splash-and-sand-footsteps) |
+| Wood | TinyWorlds 的不同表面音效，选 `wood01.ogg`、`wood02.ogg`。[Different Steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) |
+| Snow | Corsica_S 录制、Iwan Gabovitch 切分的覆雪砾地脚步，选 `Walking_on_snow_covered_gravel_01.flac`、`_02.flac`。[录音、授权及切分说明](https://opengameart.org/content/42-snow-and-gravel-footsteps) |
+| Rock | Fantozzi 录制、qubodup 整理的 `Fantozzi-StoneL1.flac`、`Fantozzi-StoneR1.flac`。[Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) |
+| PineLitter | UnplugTheFridge 实录登山鞋踩过带松针的砂质土。取高质量预听版中的 4.03–4.48 秒与 4.52–4.96 秒。[原件 529224](https://freesound.org/people/UnplugTheFridge/sounds/529224/) |

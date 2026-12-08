@@ -1,0 +1,45 @@
+#ifndef CAIRN_SURFACE_USH
+#define CAIRN_SURFACE_USH
+#include "/CairnReach/CairnCommon.ush"
+
+// Micro detail is a scan with real mip filtering. The macro field stays locked to
+// the lithology at both distances. The far sample is another scale of the same scan.
+float3 CairnDistanceBlend(float3 micro, float3 macroColor, float3 worldCm, float distanceCm,
+                          float nearCm, float farCm, float macroStrength, out float microWeight)
+{
+    microWeight = 1.0 - smoothstep(max(0.0,nearCm), max(nearCm + 1.0,farCm), distanceCm);
+    float2 metres = worldCm.xy * 0.01;
+    float bed = CairnNoise(metres*0.045 + worldCm.z*0.00009);
+    float regional = CairnNoise(metres*0.0091 + float2(29.3,8.1));
+    float modulation = 1.0 + saturate(macroStrength)*(lerp(bed,regional,0.36) - 0.5);
+    return lerp(macroColor, micro, microWeight) * modulation;
+}
+
+float3 CairnWetSurface(float3 dry, float3 arm, float height, float3 geo,
+                       float3 worldCm, float wetness, float puddles, float snow,
+                       out float roughness, out float ao, out float film)
+{
+    float wet = saturate(wetness);
+    // Darkening follows pore volume; pooling also requires a level, upward-facing
+    // catchment and low scan relief. Keep drainage on vertical or inverted faces.
+    float pore = saturate((1.0 - saturate(height))*0.7 + (1.0-saturate(arm.r))*0.3);
+    float level = smoothstep(0.90, 0.997, geo.z);
+    float catchment = CairnNoise(worldCm.xy*0.0006 + float2(2.6,-9.1));
+    float fill = saturate(puddles)*level;
+    float pool = fill * smoothstep(0.02, 0.23, fill - 0.22 - 0.39*catchment - 0.29*height);
+    wet = max(wet, pool);
+    film = saturate(pool + 0.12*wet*(0.4 + 0.6*pore));
+    roughness = lerp(clamp(arm.g*(1.0 - 0.28*wet),0.18,1.0), 0.085, film);
+    ao = saturate(arm.r);
+    return CairnAlbedo(dry * (1.0 - wet*(0.10 + 0.24*pore)), snow);
+}
+
+// Height RVT sample is decoded in absolute world centimetres. Dry color pages
+// contain linear albedo >= 0.02; missing color coverage stays black.
+float CairnContact(float pixelZ, float groundZ, float widthCm, float3 groundColor)
+{
+    float valid = smoothstep(0.003, 0.018, max(groundColor.r,max(groundColor.g,groundColor.b)));
+    float distanceCm = abs(pixelZ - groundZ);
+    return valid*(1.0 - smoothstep(0.0,max(widthCm,0.1),distanceCm));
+}
+#endif

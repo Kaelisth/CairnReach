@@ -1,0 +1,41 @@
+#ifndef CAIRN_COMMON_USH
+#define CAIRN_COMMON_USH
+
+float3 CairnUnit(float3 value, float3 fallback)
+{
+    float lengthSq = dot(value, value);
+    return lengthSq > 1e-8 ? value * rsqrt(max(lengthSq, 1e-8)) : fallback;
+}
+
+// Integer avalanche works on negative lattice coordinates and does not depend on sin precision.
+uint CairnHash(uint2 cell)
+{
+    uint h = cell.x * 0x9e3779b9u + cell.y * 0x85ebca6bu + 0xc2b2ae35u;
+    h ^= h >> 16;
+    h *= 0x7feb352du;
+    h ^= h >> 15;
+    h *= 0x846ca68bu;
+    return h ^ (h >> 16);
+}
+
+float2 CairnOffset(int2 cell)
+{
+    uint h = CairnHash(asuint(cell));
+    return float2(h & 65535u, h >> 16) * (1.0 / 65536.0);
+}
+
+float CairnNoise(float2 p)
+{
+    int2 cell = int2(floor(p));
+    float2 t = frac(p);
+    t = t*t*(3.0-2.0*t);
+    float2 lower = float2(CairnOffset(cell).x, CairnOffset(cell+int2(1,0)).x);
+    float2 upper = float2(CairnOffset(cell+int2(0,1)).x, CairnOffset(cell+int2(1,1)).x);
+    return lerp(lerp(lower.x, lower.y, t.x), lerp(upper.x, upper.y, t.x), t.y);
+}
+
+float3 CairnAlbedo(float3 linearRGB, float snow)
+{
+    return clamp(linearRGB, 0.02, lerp(0.90, 0.92, saturate(snow)));
+}
+#endif

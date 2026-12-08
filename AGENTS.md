@@ -39,10 +39,10 @@
 
 - World Partition 地图通过复制 `/Engine/Maps/Templates/OpenWorld` 创建，复制后核查外部 Actors、模板地形及 Data Layers。用 UE 5.5 的 `UnrealEditorSubsystem`、`LevelEditorSubsystem` 操作当前世界。Data Layer 资产、RVT 资产分别传 `DataLayerFactory`、`RuntimeVirtualTextureFactory` 给 `AssetTools.create_asset`。通过 `DataLayerEditorSubsystem.create_data_layer_instance(parameters)` 创建实例，参数为 `DataLayerCreationParameters`。[Data Layer 工厂][dlf] · [RVT 工厂][rvtf] · [Data Layer 子系统][dls]
 - Landscape 导入遵循 TDD 的三步手工流程。编辑器脚本检测到已有 Landscape 后再关联材质、RVT 与 WaterZone。禁止调用虚构的 `create_landscape` 或 `set_heightmap_data`。重建自有材质图前调用 `unreal.MaterialEditingLibrary.delete_all_material_expressions(material)`。StaticSwitchParameter 输入名为 `True`、`False`。RVT 输出节点只连接相应材质通道，绑定 RVT 资产由对应组件或采样侧负责。[5.5 MaterialEditingLibrary][mat]
-- 第一人称漫游保持零 HUD，步态可关闭。摄影模式用 Slate 设焦距、光圈、曝光补偿、快门、太阳高度及天气。单一气象状态驱动太阳照度／色温、云雾与 `MPC_CairnWeather` 中的湿润度、积水、风速与阵风。MetaSounds 按脚下物理表面区分碎石、湿泥、草、浅水、木、雪、岩、针叶。
+- 第一人称漫游保持零 HUD，步态可关闭。摄影模式用 Slate 设焦距、光圈、曝光补偿、快门、太阳高度及天气。单一气象状态驱动太阳照度／色温、云雾与 `MPC_CairnWeather` 中的湿润度、积水、风速与阵风。脚步按脚下物理表面区分碎石、湿泥、草、浅水、木、雪、岩、针叶。默认每类持有两段实录 SoundWave；需要时可按表面改用 MetaSound Source。
 - 入库前在 `Docs/AssetManifest.md` 记录下载页、作者或机构、逐项许可证与导入路径。许可受限的原始扫描和音频留在本地授权库。核验可再分发的素材后按仓库 LFS 规则跟踪。地图、材质、声音等 UE 二进制只能由引擎生成和保存。
 - 每次修改 Python 脚本运行 `python3 -m py_compile`。更改高程工具须实际生成 R16、JSON、山体阴影分区 PNG，检查 R16 字节数（`8129 × 2033 × 2 = 33,052,514`）、极值、地形剖面以及可重复性。修改资产拉取时分别检查解析模式、实际下载、重复执行与来源许可。构建与 PIE、Cook、现场画质的验收写明引擎版本和实际执行地点。
-- 分阶段验收。Phase 0+1 交付工程、规范、资产清单与离线工具。收到确认后再进入 Phase 2 的输入、天气、摄影与脚步。Phase 3 的着色器和 Editor Python，以及 Phase 4/5 的生态、音频、性能工作，分别按委托启动。
+- 分阶段验收。Phase 0+1 交付工程、规范、资产清单与离线工具。Phase 2 涵盖输入、天气、摄影与脚步。Phase 3 涵盖项目着色器、材质图、编辑器两次运行的地形交接与预览。修改这些系统时分别验证纯逻辑、独立 HLSL、编辑器与 Cook。Phase 4/5 的生态布景、分层音景与性能实测按委托启动。
 
 [upstream]: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/38c4a0267b7fc7e454a53186992ba30d209f04ac
 [license]: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/LICENSE

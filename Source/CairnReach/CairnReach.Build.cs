@@ -10,6 +10,15 @@ public class CairnReach : ModuleRules
         }
 
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
-        PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "RenderCore" });
+        PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "PhysicsCore" });
+        PrivateDependencyModuleNames.AddRange(new[]
+        {
+            "CinematicCamera", "EnhancedInput", "InputCore", "RenderCore", "Slate", "SlateCore"
+        });
+
+        if (Target.bBuildEditor)
+        {
+            PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "MaterialEditor" });
+        }
     }
 }
